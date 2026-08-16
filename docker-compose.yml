@@ -1,0 +1,29 @@
+services:
+  advert-query:
+    build: .
+    container_name: advert-query
+    ports:
+      - "6666:6666"
+    environment:
+      - PORT=6666
+      - OPENSEARCH_ADDRESS=${OPENSEARCH_ADDRESS}
+      - OPENSEARCH_INDEX=${OPENSEARCH_INDEX}
+      - OPENSEARCH_USER=""
+      - OPENSEARCH_PASSWORD=""
+      - OPENROUTER_KEY=${OPENROUTER_KEY}
+      - OPENROUTER_EMBEDDING_URL=${OPENROUTER_EMBEDDING_URL}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-voyageai/voyage-4-lite}
+      - EMBEDDING_DIMENSIONS=${EMBEDDING_DIMENSIONS:-1024}
+      - KNN_K=${KNN_K:-100}
+      - VECTOR_SEARCH_ENABLED=${VECTOR_SEARCH_ENABLED:-true}
+    env_file:
+      - .env
+    restart: unless-stopped
+    networks:
+      - shared-network
+
+
+networks:
+  shared-network:
+    external: true
+    name: shared-network
