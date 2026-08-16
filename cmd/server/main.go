@@ -32,8 +32,9 @@ func main() {
 	advertHandler := handlers.NewAdvertHandler(advertService)
 
 	r := gin.Default()
-	r.GET("/list", advertHandler.List)
-	r.GET("/:id", advertHandler.GetByID)
+	v1 := r.Group("/api/v1")
+	v1.GET("/adverts", advertHandler.List)
+	v1.GET("/adverts/:id", advertHandler.GetByID)
 
 	log.Fatal(r.Run("0.0.0.0:" + cfg.Port))
 }

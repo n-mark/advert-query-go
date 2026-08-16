@@ -135,6 +135,16 @@ func (b *SearchQueryBuilder) WithVector(embedding []float32, hasQuery bool, k in
 				},
 			},
 		})
+	} else {
+		// Fallback to text search when vector search is enabled but no embedding is available
+		// (e.g. postprocessor runs with EMBEDDINGS_ENABLED=false).
+		b.Must = append(b.Must, map[string]interface{}{
+			"multi_match": map[string]interface{}{
+				"query":  *b.Params.Q,
+				"fields": []string{"title", "description", "image_meta"},
+				"type":   "best_fields",
+			},
+		})
 	}
 	return b
 }
