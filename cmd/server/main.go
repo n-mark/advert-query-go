@@ -5,10 +5,12 @@ import (
 
 	"advert-query/internal/config"
 	"advert-query/internal/handlers"
+	"advert-query/internal/prometheus"
 	"advert-query/internal/repository"
 	"advert-query/internal/service"
 
 	"github.com/gin-gonic/gin"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func main() {
@@ -32,9 +34,13 @@ func main() {
 	advertHandler := handlers.NewAdvertHandler(advertService)
 
 	r := gin.Default()
+	r.Use(prometheus.MetricsMiddleware())
+
+	r.GET("/metrics", gin.WrapH(promhttp.Handler()))
+
 	v1 := r.Group("/api/v1")
-	v1.GET("/adverts", advertHandler.List)
-	v1.GET("/adverts/:id", advertHandler.GetByID)
+	v1.GET("/search", advertHandler.List)
+	v1.GET("/search/:id", advertHandler.GetByID)
 
 	log.Fatal(r.Run("0.0.0.0:" + cfg.Port))
 }
