@@ -1,6 +1,6 @@
 # Advert Query Service (Сервис поиска объявлений)
 
-Микросервис поиска объявлений (query-часть CQRS) для маркетплейса (финальный проект). Выполняет полнотекстовый поиск и выборку объявлений из OpenSearch. Написан на Go.
+Микросервис поиска объявлений (query-часть CQRS) для интернет-сервиса по размещению объявлений (финальный проект). Выполняет полнотекстовый поиск и выборку объявлений из OpenSearch. Написан на Go.
 
 - **GitHub:** https://github.com/n-mark/advert-query-go
 - **DockerHub:** [`mblkuta/advert-query`](https://hub.docker.com/r/mblkuta/advert-query)
